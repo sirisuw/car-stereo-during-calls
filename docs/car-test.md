@@ -1,6 +1,6 @@
 # Parked iPhone and vehicle test protocol
 
-Run this protocol separately for the 2018 Toyota Corolla and 2018 Lexus IS 350. Use the factory Bluetooth connection and a consenting call partner. Start with the car parked, cabin quiet and car volume low. Keep the iPhone accessible and use the same phone position and head-unit balance/fader for both profiles. Call audio can use a different volume setting from Bluetooth music.
+Run this protocol separately for **each car / head unit** you test (for example, a 2018 Toyota Corolla, a 2018 Lexus IS 350, or a newer CarPlay-equipped vehicle). Use the car's Bluetooth or CarPlay connection and a consenting call partner. Start with the car parked, cabin quiet and car volume low. Keep the iPhone accessible and use the same phone position and head-unit balance/fader for both profiles. Call audio can use a different volume setting from Bluetooth music.
 
 ## Set up a run
 

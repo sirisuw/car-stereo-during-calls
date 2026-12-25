@@ -42,17 +42,17 @@ enum ListeningObservation: String, CaseIterable, Identifiable, Codable {
 }
 
 struct RunMetadata: Equatable, Codable {
-    var vehicle = "Not set"
-    var headUnit = "Not set"
+    var vehicle = ""
+    var headUnit = ""
+    var connectionType = "Not set"
     var callApp = "Not set"
     var callDirection = "Not set"
     var callDestination = "Not set"
 
-    static let vehicleOptions = ["Not set", "2018 Toyota Corolla", "2018 Lexus IS 350", "Other"]
-    static let headUnitOptions = ["Not set", "Entune Audio", "Lexus Display Audio", "Lexus Navigation", "Other"]
+    static let connectionTypeOptions = ["Not set", "Bluetooth (Classic)", "Wireless CarPlay", "Wired CarPlay", "AUX / USB", "Other"]
     static let callAppOptions = ["Not set", "Phone (cellular)", "FaceTime Audio", "Discord", "WhatsApp", "LINE", "Other"]
     static let callDirectionOptions = ["Not set", "Outgoing", "Incoming", "No call"]
-    static let callDestinationOptions = ["Not set", "Car Bluetooth", "iPhone Speaker", "iPhone Earpiece", "No call"]
+    static let callDestinationOptions = ["Not set", "Car Bluetooth", "CarPlay", "iPhone Speaker", "iPhone Earpiece", "No call"]
 }
 
 struct RouteSnapshot: Equatable, Codable {
@@ -137,8 +137,9 @@ struct DiagnosticReport: Encodable {
             "# DualSound Audio Lab Summary",
             "",
             "- **iOS version**: \(iOSVersion)",
-            "- **Vehicle**: \(metadata.vehicle)",
-            "- **Head unit**: \(metadata.headUnit)",
+            "- **Vehicle**: \(metadata.vehicle.isEmpty ? "Not set" : metadata.vehicle)",
+            "- **Head unit**: \(metadata.headUnit.isEmpty ? "Not set" : metadata.headUnit)",
+            "- **Connection**: \(metadata.connectionType)",
             "- **Call app**: \(metadata.callApp)",
             "- **Call direction**: \(metadata.callDirection)",
             "- **Call destination**: \(metadata.callDestination)",

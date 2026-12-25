@@ -1,6 +1,8 @@
 # DualSound Audio Lab
 
-An iPhone diagnostic for an audio-routing problem on the factory Bluetooth systems in a 2018 Toyota Corolla and a 2018 Lexus IS 350. The lab tests whether stereo playback can stay audible through the car during a call, using the existing iPhone and head unit.
+An iPhone diagnostic for a universal automotive audio-routing problem: keeping stereo playback audible through **any car head unit** (Classic Bluetooth A2DP/HFP, CarPlay, etc.) during a phone or VoIP call. The 2018 Toyota Corolla and 2018 Lexus IS 350 are simply the initial test vehicles; the app and test protocol work with any car.
+
+> **Status:** Calibration test and Debug/Release iOS Simulator builds pass on GitHub Actions (`macos-15`). Physical iPhone + real car testing is still pending. Before running the app, try a 2-minute baseline check in any car: play a stereo L/R test track during a live call and note whether it stays stereo, collapses to mono, muffles, or mutes.
 
 ## Experiments
 

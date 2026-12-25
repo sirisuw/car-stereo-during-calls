@@ -92,14 +92,15 @@ struct AudioLabView: View {
     private var metadataSection: some View {
         Section {
             DisclosureGroup("Run tags (non-PII)") {
-                metadataPicker("Vehicle", selection: $lab.metadata.vehicle, options: RunMetadata.vehicleOptions)
-                metadataPicker("Head unit", selection: $lab.metadata.headUnit, options: RunMetadata.headUnitOptions)
+                TextField("Vehicle (e.g., 2018 Corolla, BMW 5)", text: $lab.metadata.vehicle)
+                TextField("Head unit (optional)", text: $lab.metadata.headUnit)
+                metadataPicker("Connection", selection: $lab.metadata.connectionType, options: RunMetadata.connectionTypeOptions)
                 metadataPicker("Call app", selection: $lab.metadata.callApp, options: RunMetadata.callAppOptions)
                 metadataPicker("Direction", selection: $lab.metadata.callDirection, options: RunMetadata.callDirectionOptions)
                 metadataPicker("Call destination", selection: $lab.metadata.callDestination, options: RunMetadata.callDestinationOptions)
             }
         } footer: {
-            Text("Included in exported JSON and Markdown reports. Leave names, numbers, and VINs out.")
+            Text("Works with any car or head unit. Included in exported JSON and Markdown reports — leave names, numbers, and VINs out.")
         }
     }
 
