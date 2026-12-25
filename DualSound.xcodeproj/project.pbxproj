@@ -1,0 +1,212 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EE1000000000000000000001 /* DualSoundApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000001 /* DualSoundApp.swift */; };
+		EE1000000000000000000002 /* AudioLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000002 /* AudioLabView.swift */; };
+		EE1000000000000000000003 /* AudioLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000003 /* AudioLab.swift */; };
+		EE1000000000000000000004 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000004 /* Diagnostics.swift */; };
+		EE1000000000000000000005 /* CalibrationTone.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000005 /* CalibrationTone.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		EE2000000000000000000001 /* DualSoundApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualSoundApp.swift; sourceTree = "<group>"; };
+		EE2000000000000000000002 /* AudioLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLabView.swift; sourceTree = "<group>"; };
+		EE2000000000000000000003 /* AudioLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLab.swift; sourceTree = "<group>"; };
+		EE2000000000000000000004 /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
+		EE2000000000000000000005 /* CalibrationTone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationTone.swift; sourceTree = "<group>"; };
+		EE2000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EE2000000000000000000007 /* DualSound.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DualSound.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EE3000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		EE4000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				EE4000000000000000000002 /* DualSound */,
+				EE4000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EE4000000000000000000002 /* DualSound */ = {
+			isa = PBXGroup;
+			children = (
+				EE2000000000000000000001 /* DualSoundApp.swift */,
+				EE2000000000000000000002 /* AudioLabView.swift */,
+				EE2000000000000000000003 /* AudioLab.swift */,
+				EE2000000000000000000004 /* Diagnostics.swift */,
+				EE2000000000000000000005 /* CalibrationTone.swift */,
+				EE2000000000000000000006 /* Info.plist */,
+			);
+			path = DualSound;
+			sourceTree = "<group>";
+		};
+		EE4000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (EE2000000000000000000007 /* DualSound.app */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE5000000000000000000001 /* DualSound */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE9000000000000000000002 /* Build configuration list for PBXNativeTarget "DualSound" */;
+			buildPhases = (
+				EE6000000000000000000001 /* Sources */,
+				EE3000000000000000000001 /* Frameworks */,
+				EE6000000000000000000002 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = DualSound;
+			productName = DualSound;
+			productReference = EE2000000000000000000007 /* DualSound.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EE7000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = { EE5000000000000000000001 = { CreatedOnToolsVersion = 16.0; }; };
+			};
+			buildConfigurationList = EE9000000000000000000001 /* Build configuration list for PBXProject "DualSound" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = EE4000000000000000000001;
+			productRefGroup = EE4000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (EE5000000000000000000001 /* DualSound */);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EE6000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EE6000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE1000000000000000000001 /* DualSoundApp.swift in Sources */,
+				EE1000000000000000000002 /* AudioLabView.swift in Sources */,
+				EE1000000000000000000003 /* AudioLab.swift in Sources */,
+				EE1000000000000000000004 /* Diagnostics.swift in Sources */,
+				EE1000000000000000000005 /* CalibrationTone.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		EE8000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+			};
+			name = Debug;
+		};
+		EE8000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EE8000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DualSound/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dualsound.AudioLab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		EE8000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DualSound/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dualsound.AudioLab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EE9000000000000000000001 /* Build configuration list for PBXProject "DualSound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (EE8000000000000000000001 /* Debug */, EE8000000000000000000002 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE9000000000000000000002 /* Build configuration list for PBXNativeTarget "DualSound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (EE8000000000000000000003 /* Debug */, EE8000000000000000000004 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EE7000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,62 @@
+name: iOS simulator build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'DualSound/**'
+      - 'DualSound.xcodeproj/**'
+      - 'Tests/**'
+      - '.github/workflows/ios-build.yml'
+  pull_request:
+    paths:
+      - 'DualSound/**'
+      - 'DualSound.xcodeproj/**'
+      - 'Tests/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the calibration tone
+        run: |
+          swiftc DualSound/CalibrationTone.swift Tests/CalibrationTone/main.swift \
+            -o "$RUNNER_TEMP/test-calibration-tone"
+          "$RUNNER_TEMP/test-calibration-tone"
+      - name: Build for iOS Simulator (Debug & Release)
+        run: |
+          xcodebuild -version
+          xcodebuild build \
+            -project DualSound.xcodeproj \
+            -scheme DualSound \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dualsound-debug" \
+            CODE_SIGNING_ALLOWED=NO
+          xcodebuild build \
+            -project DualSound.xcodeproj \
+            -scheme DualSound \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dualsound-release" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Check app bundle
+        run: |
+          app="$RUNNER_TEMP/dualsound-debug/Build/Products/Debug-iphonesimulator/DualSound.app"
+          test -x "$app/DualSound"
+          plutil -lint "$app/Info.plist"
+          test -n "$(/usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$app/Info.plist")"
+          plutil -extract UIBackgroundModes json -o - "$app/Info.plist" | grep -q '"audio"'
