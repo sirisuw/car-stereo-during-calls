@@ -109,6 +109,7 @@ enum Event: String, Codable {
 struct LogEntry: Codable, Identifiable {
     let id: Int
     let timestamp: Date
+    let metadata: RunMetadata
     let event: Event
     let experiment: Experiment?
     let detail: String?
@@ -118,9 +119,8 @@ struct LogEntry: Codable, Identifiable {
 }
 
 struct DiagnosticReport: Encodable {
-    let schemaVersion = 2
+    let schemaVersion = 3
     let iOSVersion: String
-    let metadata: RunMetadata
     let droppedEntryCount: Int
     let entries: [LogEntry]
 
@@ -137,16 +137,10 @@ struct DiagnosticReport: Encodable {
             "# DualSound Audio Lab Summary",
             "",
             "- **iOS version**: \(iOSVersion)",
-            "- **Vehicle**: \(metadata.vehicle.isEmpty ? "Not set" : metadata.vehicle)",
-            "- **Head unit**: \(metadata.headUnit.isEmpty ? "Not set" : metadata.headUnit)",
-            "- **Connection**: \(metadata.connectionType)",
-            "- **Call app**: \(metadata.callApp)",
-            "- **Call direction**: \(metadata.callDirection)",
-            "- **Call destination**: \(metadata.callDestination)",
             "- **Entries exported**: \(entries.count) (dropped: \(droppedEntryCount))",
             "",
-            "| Time (UTC) | Event | Phase | Input / Output | Sample rate | Volume | Heard in car | Detail |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |"
+            "| Time (UTC) | Event | Phase | Run tags | Input / Output | Sample rate | Volume | Heard in car | Detail |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
         ]
 
         for entry in entries {
@@ -171,10 +165,40 @@ struct DiagnosticReport: Encodable {
                 volumeText = "—"
             }
             let obs = entry.listeningObservation?.rawValue ?? ""
-            let detail = (entry.detail ?? "").replacingOccurrences(of: "|", with: "/")
-            lines.append("| \(time) | \(entry.event.title) | \(phase) | \(routeText) | \(rateText) | \(volumeText) | \(obs) | \(detail) |")
+            let tags = markdownTags(entry.metadata)
+            let detail = markdownCell(entry.detail ?? "")
+            lines.append("| \(time) | \(entry.event.title) | \(phase) | \(tags) | \(routeText) | \(rateText) | \(volumeText) | \(obs) | \(detail) |")
         }
 
         return lines.joined(separator: "\n") + "\n"
+    }
+
+    private func markdownTags(_ metadata: RunMetadata) -> String {
+        let fields = [
+            ("Vehicle", metadata.vehicle),
+            ("Head unit", metadata.headUnit),
+            ("Connection", metadata.connectionType),
+            ("Call app", metadata.callApp),
+            ("Direction", metadata.callDirection),
+            ("Call destination", metadata.callDestination)
+        ]
+        let tags = fields.compactMap { (label, value) -> String? in
+            let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, trimmed != "Not set" else { return nil }
+            return "\(label) \(markdownCell(trimmed))"
+        }
+        return tags.isEmpty ? "—" : tags.joined(separator: " · ")
+    }
+
+    private func markdownCell(_ value: String) -> String {
+        var cell = value.split(whereSeparator: \.isNewline).joined(separator: " ")
+        cell = cell.replacingOccurrences(of: "&", with: "&amp;")
+        cell = cell.replacingOccurrences(of: "<", with: "&lt;")
+        cell = cell.replacingOccurrences(of: ">", with: "&gt;")
+        cell = cell.replacingOccurrences(of: "\\", with: "\\\\")
+        for character in ["|", "`", "*", "_", "[", "]"] {
+            cell = cell.replacingOccurrences(of: character, with: "\\\(character)")
+        }
+        return cell
     }
 }

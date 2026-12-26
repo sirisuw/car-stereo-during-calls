@@ -38,8 +38,10 @@ Ran three parallel audits (Swift/AVAudioSession/concurrency, Xcode/CI, and docs/
 - **Available on Windows**:
   - Static validation script (Python) checking XML validity of `Info.plist` and `DualSound.xcscheme`, `project.pbxproj` syntax/references, YAML workflow sanity, and Swift structural/brace/type-reference checks.
   - `Tests/CalibrationTone/main.swift` logic verified statically and mirrored in Python (exact 48 kHz stereo PCM WAV output, headers, peak levels, zero-crossings, and channel isolation).
-- **Requires macOS / GitHub Actions**:
-  - `swiftc DualSound/CalibrationTone.swift Tests/CalibrationTone/main.swift` and `xcodebuild` (Debug & Release iOS Simulator) in `.github/workflows/ios-build.yml` have **not** run yet because this Windows machine has no `swift`/Xcode and no GitHub remote is connected.
+- **GitHub Actions on macOS**:
+  - At `49101c8`, the calibration test, Debug and Release iOS Simulator builds, and app bundle checks passed. [Verified build](https://github.com/sirisuw/DualSound-Audio-Lab/actions/runs/51819842834)
+  - The tag-attribution follow-up stores the tags on each event, uses JSON schema 3 and prints the saved tags in each Markdown row. The workflow now runs a regression covering tag edits across checkpoints and Markdown escaping. [Report test](../Tests/DiagnosticReport/main.swift) · [Build workflow](../.github/workflows/ios-build.yml)
+  - The CarPlay review confirmed the external-call experiment uses the system-selected route. The parked protocol now gives setup steps for Classic Bluetooth and wired or wireless CarPlay. [Car test protocol](car-test.md)
 - **Requires physical hardware**:
   - A real iPhone (iOS 16+) and the 2018 Toyota Corolla and 2018 Lexus IS 350 factory head units are still needed to verify Bluetooth routing and audible stereo quality.
 
