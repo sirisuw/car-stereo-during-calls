@@ -36,6 +36,11 @@ jobs:
           swiftc DualSound/CalibrationTone.swift Tests/CalibrationTone/main.swift \
             -o "$RUNNER_TEMP/test-calibration-tone"
           "$RUNNER_TEMP/test-calibration-tone"
+      - name: Verify diagnostic report attribution
+        run: |
+          swiftc DualSound/Diagnostics.swift Tests/DiagnosticReport/main.swift \
+            -o "$RUNNER_TEMP/test-diagnostic-report"
+          "$RUNNER_TEMP/test-diagnostic-report"
       - name: Build for iOS Simulator (Debug & Release)
         run: |
           xcodebuild -version

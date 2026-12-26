@@ -85,7 +85,7 @@ struct AudioLabView: View {
         } header: {
             Text("Test")
         } footer: {
-            Text("Test while parked. Select Bluetooth audio on the stereo, pause other media and begin at low volume.")
+            Text("Test while parked. Select Bluetooth Audio or connect CarPlay, pause other media and begin at low volume.")
         }
     }
 
@@ -100,7 +100,7 @@ struct AudioLabView: View {
                 metadataPicker("Call destination", selection: $lab.metadata.callDestination, options: RunMetadata.callDestinationOptions)
             }
         } footer: {
-            Text("Works with any car or head unit. Included in exported JSON and Markdown reports — leave names, numbers, and VINs out.")
+            Text("Tag any car or head unit. Each exported event keeps the tags it was saved with. Leave names, numbers and VINs out.")
         }
     }
 

@@ -15,9 +15,7 @@ final class AudioLab: NSObject, ObservableObject {
         didSet { invalidateReports() }
     }
     @Published private(set) var droppedEntryCount = 0
-    @Published var metadata = RunMetadata() {
-        didSet { invalidateReports() }
-    }
+    @Published var metadata = RunMetadata()
 
     private let session = AVAudioSession.sharedInstance()
     private let callObserver = CXCallObserver()
@@ -241,7 +239,6 @@ final class AudioLab: NSObject, ObservableObject {
     private func buildReport() -> DiagnosticReport {
         DiagnosticReport(
             iOSVersion: UIDevice.current.systemVersion,
-            metadata: metadata,
             droppedEntryCount: droppedEntryCount,
             entries: entries
         )
@@ -337,6 +334,7 @@ final class AudioLab: NSObject, ObservableObject {
         entries.append(LogEntry(
             id: entryID,
             timestamp: Date(),
+            metadata: metadata,
             event: event,
             experiment: experiment,
             detail: detail,
